@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdeaPalette - Color Theme Extractor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                <h1>IdeaPalette</h1>
+            </div>
+            <p class="tagline">Extract beautiful color themes from your images</p>
+            <div class="language-switcher">
+                <button id="languageToggle" class="language-btn" title="Switch language">
+                    <i class="fas fa-globe"></i>
+                    <span class="language-text">中/EN</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="upload-section">
+                <label for="imageInput" class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2>Upload Image</h2>
+                    <p class="upload-hint">Drag & drop your image here or click to browse</p>
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                    <button class="browse-btn" id="browseBtn">Browse Files</button>
+                    <p class="supported-formats">Supports JPG, PNG, WebP, GIF</p>
+                </label>
+                <div class="image-preview" id="imagePreview">
+                    <div class="preview-placeholder">
+                        <i class="fas fa-image"></i>
+                        <p>Your image will appear here</p>
+                    </div>
+                    <img id="previewImage" alt="Preview">
+                </div>
+            </section>
+
+            <section class="controls-section">
+                <div class="algorithm-selector">
+                    <h3><i class="fas fa-sliders-h"></i> Color Extraction Method</h3>
+                    <div class="algorithm-options">
+                        <div class="algorithm-option">
+                            <input type="radio" id="kmeans" name="algorithm" value="kmeans" checked>
+                            <label for="kmeans">
+                                <strong>K-means Clustering</strong>
+                                <span>Lab color space, 5-8 colors, merges similar clusters</span>
+                            </label>
+                        </div>
+                        <div class="algorithm-option">
+                            <input type="radio" id="meanshift" name="algorithm" value="meanshift">
+                            <label for="meanshift">
+                                <strong>Mean Shift Clustering</strong>
+                                <span>Adaptive clustering, better for uneven color distribution</span>
+                            </label>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="extractBtn">
+                        <i class="fas fa-magic"></i> Extract Color Theme
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </section>
+
+            <section class="palette-section">
+                <h2><i class="fas fa-swatchbook"></i> Color Palette</h2>
+                <p class="section-description">Your extracted color theme will appear below. Click on any color to copy its HEX code.</p>
+                <div class="palette-container" id="paletteContainer">
+                    <div class="palette-placeholder">
+                        <i class="fas fa-palette"></i>
+                        <p>Upload an image and extract colors to see your palette here</p>
+                    </div>
+                </div>
+                <div class="palette-actions">
+                    <button class="btn btn-outline" id="copyAllBtn">
+                        <i class="fas fa-copy"></i> Copy All HEX Codes
+                    </button>
+                    <button class="btn btn-outline" id="shuffleBtn">
+                        <i class="fas fa-random"></i> Shuffle Palette
+                    </button>
+                    <button class="btn btn-outline" id="exportBtn">
+                        <i class="fas fa-download"></i> Export as JSON
+                    </button>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-upload"></i>
+                        </div>
+                        <h4 class="info-card-title">Upload Your Image</h4>
+                        <p class="info-card-desc">Choose any image from your device. The system will process the image pixels to extract colors.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4 class="info-card-title">Advanced Clustering</h4>
+                        <p class="info-card-desc">Uses K-means or Mean Shift clustering in Lab color space to find dominant color groups.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h4 class="info-card-title">Beautiful Palette</h4>
+                        <p class="info-card-desc">Get a harmonious color palette with 5 colors perfect for design projects.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer-text">IdeaPalette &copy; 2023 - Color Theme Extractor | Made with <i class="fas fa-heart"></i> for designers & creators</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link-github"><i class="fab fa-github"></i> GitHub</a>
+                <a href="#" class="footer-link-help"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#" class="footer-link-contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notificationText">Color copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
